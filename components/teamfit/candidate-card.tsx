@@ -6,6 +6,26 @@ import { cn } from "@/lib/utils"
 import { RoleBadge } from "./role-badge"
 import { ScoreRing } from "./score-ring"
 
+type LabelEntry = { vi?: string; en?: string }
+
+function normalizeKey(value: unknown): string {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_")
+}
+
+function resolveLabel(map: Record<string, LabelEntry | undefined>, rawValue: unknown): string {
+  const normalized = normalizeKey(rawValue)
+  const direct = map[String(rawValue ?? "")]?.vi
+  if (direct) return direct
+
+  const matchedEntry = Object.entries(map).find(([key]) => normalizeKey(key) === normalized)?.[1]
+  if (matchedEntry?.vi) return matchedEntry.vi
+
+  return String(rawValue ?? "không rõ")
+}
+
 export function CandidateCard({
   candidate,
   selected,
@@ -16,6 +36,12 @@ export function CandidateCard({
   onToggle: () => void
 }) {
   const headingId = `candidate-${candidate.id}`
+  const commitmentLabel = resolveLabel(
+    COMMITMENT_LABELS as Record<string, LabelEntry | undefined>,
+    candidate.commitment,
+  )
+  const goalLabel = resolveLabel(GOAL_LABELS as Record<string, LabelEntry | undefined>, candidate.goal)
+
   return (
     <article
       aria-labelledby={headingId}
@@ -33,7 +59,7 @@ export function CandidateCard({
           <div className="flex flex-wrap items-center gap-1.5">
             <RoleBadge role={candidate.role} />
             <span className="text-[11px] text-muted-foreground">
-              Cam kết {COMMITMENT_LABELS[candidate.commitment].vi.toLowerCase()} · {GOAL_LABELS[candidate.goal].vi}
+              Cam kết {commitmentLabel.toLowerCase()} · {goalLabel}
             </span>
           </div>
         </div>

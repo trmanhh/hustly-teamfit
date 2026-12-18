@@ -29,7 +29,8 @@ export interface StudentProfile {
 
 /* POST /api/match */
 export interface MatchRequest {
-  student: StudentProfile
+  competitionId: string
+  studentProfile: StudentProfile
 }
 
 export interface RecommendedStudent {
@@ -48,7 +49,7 @@ export interface RecommendedStudent {
 
 export interface MatchResponse {
   competitionId: string
-  studentId: string
+  studentId?: string
   recommendedStudents: RecommendedStudent[]
 }
 
