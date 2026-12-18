@@ -1,0 +1,25 @@
+[
+  {
+    "id": "hackathon-2026",
+    "name": "Hustly TeamFit Demo Hackathon",
+    "description": "A synthetic demo competition for testing team formation and charter generation. It is not a verified official event.",
+    "requiredSkills": [
+      "frontend",
+      "backend",
+      "ai-data",
+      "design",
+      "product"
+    ],
+    "teamSizeConstraints": {
+      "min": 2,
+      "max": 3
+    },
+    "submissionRequirements": [
+      "A working prototype",
+      "A short demonstration",
+      "A concise project summary"
+    ],
+    "informationStatus": "synthetic-demo",
+    "verifiedCompetitionInformation": false
+  }
+]
