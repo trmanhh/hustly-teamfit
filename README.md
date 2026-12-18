@@ -1,6 +1,6 @@
 # Hustly TeamFit AI
 
-AI-powered team matching and collaboration assistant for HustlySpace.
+Trợ lý AI hỗ trợ tìm kiếm đồng đội và phối hợp làm việc nhóm trên nền tảng HustlySpace.
 
 ## 1. Trải nghiệm sản phẩm
 
