@@ -1,4 +1,3 @@
-# hustly-teamfit
 # Hustly TeamFit AI
 
 AI-powered team matching and collaboration assistant for HustlySpace.
