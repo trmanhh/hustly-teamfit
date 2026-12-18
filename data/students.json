@@ -1,0 +1,98 @@
+[
+  {
+    "id": "stu-002",
+    "name": "Tran Binh",
+    "role": "backend",
+    "skills": ["nodejs", "typescript", "sql"],
+    "availability": [
+      { "day": 6, "start": "19:00", "end": "22:00" },
+      { "day": 7, "start": "09:00", "end": "12:00" }
+    ],
+    "commitment": "high",
+    "goal": "win"
+  },
+  {
+    "id": "stu-003",
+    "name": "Le Chi",
+    "role": "ai-data",
+    "skills": ["python", "machine-learning", "sql"],
+    "availability": [
+      { "day": 6, "start": "18:30", "end": "22:30" },
+      { "day": 7, "start": "14:00", "end": "17:00" }
+    ],
+    "commitment": "high",
+    "goal": "build"
+  },
+  {
+    "id": "stu-004",
+    "name": "Pham Duc",
+    "role": "design",
+    "skills": ["figma", "ui-ux", "prototyping"],
+    "availability": [
+      { "day": 6, "start": "19:00", "end": "21:30" },
+      { "day": 7, "start": "09:00", "end": "12:00" }
+    ],
+    "commitment": "medium",
+    "goal": "learn"
+  },
+  {
+    "id": "stu-005",
+    "name": "Nguyen Ha",
+    "role": "product",
+    "skills": ["product-management", "research", "presentation"],
+    "availability": [
+      { "day": 5, "start": "20:00", "end": "22:00" },
+      { "day": 6, "start": "19:00", "end": "21:00" }
+    ],
+    "commitment": "medium",
+    "goal": "build"
+  },
+  {
+    "id": "stu-006",
+    "name": "Vo Khanh",
+    "role": "frontend",
+    "skills": ["react", "typescript", "tailwind-css"],
+    "availability": [
+      { "day": 2, "start": "19:00", "end": "21:00" },
+      { "day": 4, "start": "19:00", "end": "21:00" }
+    ],
+    "commitment": "low",
+    "goal": "learn"
+  },
+  {
+    "id": "stu-007",
+    "name": "Dang Minh",
+    "role": "backend",
+    "skills": ["go", "postgresql", "docker"],
+    "availability": [
+      { "day": 1, "start": "20:00", "end": "22:00" },
+      { "day": 3, "start": "20:00", "end": "22:00" }
+    ],
+    "commitment": "medium",
+    "goal": "build"
+  },
+  {
+    "id": "stu-008",
+    "name": "Bui Ngoc",
+    "role": "ai-data",
+    "skills": ["python", "tensorflow", "data-analysis"],
+    "availability": [
+      { "day": 6, "start": "20:00", "end": "23:00" },
+      { "day": 7, "start": "10:00", "end": "13:00" }
+    ],
+    "commitment": "high",
+    "goal": "win"
+  },
+  {
+    "id": "stu-009",
+    "name": "Hoang Phuong",
+    "role": "design",
+    "skills": ["figma", "illustration", "motion-design"],
+    "availability": [
+      { "day": 3, "start": "18:00", "end": "20:00" },
+      { "day": 5, "start": "18:00", "end": "20:00" }
+    ],
+    "commitment": "low",
+    "goal": "learn"
+  }
+]
