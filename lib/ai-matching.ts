@@ -13,9 +13,17 @@ const aiMatchingOutputSchema = z.object({
   recommendations: z.array(
     z.object({
       candidateId: z.string(),
-      strengths: z.array(z.string()),
-      risks: z.array(z.string()),
-      matchingExplanation: z.string().trim().min(1),
+      strengths: z
+        .array(z.string())
+        .describe("Natural, concise Vietnamese strengths."),
+      risks: z
+        .array(z.string())
+        .describe("Natural, concise Vietnamese collaboration risks."),
+      matchingExplanation: z
+        .string()
+        .trim()
+        .min(1)
+        .describe("Natural, concise Vietnamese matching explanation."),
     }),
   ),
 });

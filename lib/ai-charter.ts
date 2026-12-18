@@ -23,7 +23,11 @@ const meetingTimeSchema = availabilitySlotSchema.extend({
 
 export const charterResponseSchema = z.object({
   competitionId: z.string(),
-  teamObjective: z.string().trim().min(1),
+  teamObjective: z
+    .string()
+    .trim()
+    .min(1)
+    .describe("Natural, concise Vietnamese team objective."),
   memberRoles: z.array(
     z.object({
       studentId: studentIdSchema,
@@ -33,13 +37,21 @@ export const charterResponseSchema = z.object({
   responsibilities: z.array(
     z.object({
       studentId: studentIdSchema,
-      tasks: z.array(z.string().trim().min(1)),
+      tasks: z
+        .array(z.string().trim().min(1))
+        .describe("Natural, concise Vietnamese responsibility tasks."),
     }),
   ),
   suggestedMeetingTime: meetingTimeSchema.nullable(),
-  first48HourChecklist: z.array(z.string().trim().min(1)),
-  risks: z.array(z.string().trim().min(1)),
-  recommendations: z.array(z.string().trim().min(1)),
+  first48HourChecklist: z
+    .array(z.string().trim().min(1))
+    .describe("Natural, concise Vietnamese first-48-hour tasks."),
+  risks: z
+    .array(z.string().trim().min(1))
+    .describe("Natural, concise Vietnamese team risks."),
+  recommendations: z
+    .array(z.string().trim().min(1))
+    .describe("Natural, concise Vietnamese actionable recommendations."),
 });
 
 export function validateMeetingTime(

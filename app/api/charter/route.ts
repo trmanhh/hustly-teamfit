@@ -20,6 +20,39 @@ const studentsById = new Map(
   students.map((student) => [student.id, student]),
 );
 
+function normalizeCharterBody(rawBody: unknown): unknown {
+  if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+    return rawBody;
+  }
+
+  const record = rawBody as Record<string, unknown>;
+  const existingProfile = record.currentStudentProfile;
+
+  if (existingProfile && typeof existingProfile === "object") {
+    return rawBody;
+  }
+
+  const fallbackProfile =
+    (record.studentProfile && typeof record.studentProfile === "object"
+      ? record.studentProfile
+      : undefined) ??
+    (record.profile && typeof record.profile === "object"
+      ? record.profile
+      : undefined) ??
+    (typeof record.currentStudentId === "string"
+      ? studentsById.get(record.currentStudentId)
+      : undefined);
+
+  if (!fallbackProfile) {
+    return rawBody;
+  }
+
+  return {
+    ...record,
+    currentStudentProfile: fallbackProfile,
+  };
+}
+
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
 
@@ -34,7 +67,8 @@ export async function POST(request: Request): Promise<Response> {
     ]);
   }
 
-  const validation = charterRequestSchema.safeParse(body);
+  const normalizedBody = normalizeCharterBody(body);
+  const validation = charterRequestSchema.safeParse(normalizedBody);
 
   if (!validation.success) {
     return invalidRequest(validationDetails(validation.error));
