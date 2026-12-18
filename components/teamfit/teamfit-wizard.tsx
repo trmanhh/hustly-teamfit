@@ -49,20 +49,43 @@ export function TeamFitWizard() {
     return controller
   }
 
+  const buildNormalizedProfile = (): StudentProfile =>
+    ({
+      ...profile,
+      role: profile.desiredRole,
+    }) as StudentProfile
+
   const runMatch = async () => {
     const controller = startRequest()
     setPending("match")
     try {
-      const result = await postMatch({ student: profile }, simulateError, controller.signal)
-      const validIds = new Set(result.recommendedStudents.map((s) => s.id))
-      setMatch(result)
+      const normalizedProfile = buildNormalizedProfile()
+      const competitionId = profile.competitionId || "hackathon-2026"
+
+      const result = await postMatch(
+        {
+          competitionId,
+          studentProfile: normalizedProfile,
+        } as Parameters<typeof postMatch>[0],
+        simulateError,
+        controller.signal,
+      )
+
+      const recommended = Array.isArray(result?.recommendedStudents)
+        ? result.recommendedStudents
+        : []
+      const validIds = new Set(recommended.map((s) => s.id))
+
+      setMatch({ ...result, recommendedStudents: recommended })
       setSelectedIds((ids) => ids.filter((id) => validIds.has(id)))
       setStep(2)
     } catch (e) {
       if (controller.signal.aborted) return
-      setError({ message: (e as Error).message, kind: "match" })
+      setError({ message: (e as Error).message || "Không thể khớp đồng đội.", kind: "match" })
     } finally {
-      if (!controller.signal.aborted) setPending(null)
+      if (abortRef.current === controller) {
+        setPending(null)
+      }
     }
   }
 
@@ -70,24 +93,35 @@ export function TeamFitWizard() {
     const controller = startRequest()
     setPending("charter")
     try {
+      const normalizedProfile = buildNormalizedProfile()
+      const competitionId = profile.competitionId || "hackathon-2026"
+
       const result = await postCharter(
-        { competitionId: profile.competitionId, student: profile, selectedStudentIds: selectedIds },
+        {
+          competitionId,
+          currentStudentProfile: normalizedProfile,
+          selectedStudentIds: selectedIds,
+        } as unknown as Parameters<typeof postCharter>[0],
         simulateError,
         controller.signal,
       )
+
       setCharter(result)
       setChecked({})
       setStep(3)
     } catch (e) {
       if (controller.signal.aborted) return
-      setError({ message: (e as Error).message, kind: "charter" })
+      setError({ message: (e as Error).message || "Không thể tạo Team Charter.", kind: "charter" })
     } finally {
-      if (!controller.signal.aborted) setPending(null)
+      if (abortRef.current === controller) {
+        setPending(null)
+      }
     }
   }
 
   const cancelPending = () => {
     abortRef.current?.abort()
+    abortRef.current = null
     setPending(null)
   }
 
@@ -112,8 +146,8 @@ export function TeamFitWizard() {
   }
 
   const retry = () => {
-    if (error?.kind === "match") runMatch()
-    else if (error?.kind === "charter") runCharter()
+    if (error?.kind === "match") void runMatch()
+    else if (error?.kind === "charter") void runCharter()
   }
 
   const restart = () => {

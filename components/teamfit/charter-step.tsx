@@ -30,9 +30,19 @@ export function CharterStep({
   onBack: () => void
   onRestart: () => void
 }) {
-  const doneCount = charter.first48HoursChecklist.filter((i) => checked[i.id]).length
-  const total = charter.first48HoursChecklist.length
-  const meeting = charter.suggestedMeeting
+  const memberRoles = Array.isArray(charter?.memberRoles) ? charter.memberRoles : []
+  const responsibilities = Array.isArray(charter?.responsibilities) ? charter.responsibilities : []
+  const checklist = Array.isArray(charter?.first48HoursChecklist) ? charter.first48HoursChecklist : []
+  const risks = Array.isArray(charter?.risks) ? charter.risks : []
+  const recommendations = Array.isArray(charter?.recommendations) ? charter.recommendations : []
+
+  const doneCount = checklist.filter((item, idx) => Boolean(checked[item.id ?? `item-${idx}`])).length
+  const total = checklist.length
+  const meeting = charter?.suggestedMeeting
+  const meetingDayLabel =
+    meeting?.day !== undefined
+      ? (DAY_LABELS as Record<string | number, string | undefined>)[meeting.day] ?? String(meeting.day)
+      : ""
 
   return (
     <div className="flex flex-col gap-5">
@@ -49,7 +59,7 @@ export function CharterStep({
 
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold tracking-tight text-balance">Team Charter & Kế hoạch</h1>
-        <p className="text-sm text-muted-foreground">Team charter — {charter.memberRoles.length} thành viên</p>
+        <p className="text-sm text-muted-foreground">Team charter — {memberRoles.length} thành viên</p>
       </div>
 
       <section className="flex flex-col gap-3 rounded-2xl bg-navy p-5 text-primary-foreground md:p-6">
@@ -57,11 +67,13 @@ export function CharterStep({
           <Target className="size-4" aria-hidden="true" />
           Mục tiêu chung · Team objective
         </span>
-        <p className="text-lg font-semibold leading-relaxed text-pretty md:text-xl">{charter.teamObjective}</p>
+        <p className="text-lg font-semibold leading-relaxed text-pretty md:text-xl">
+          {charter?.teamObjective ?? "Chưa có mục tiêu chung."}
+        </p>
         <ul className="flex flex-wrap gap-2 pt-1" aria-label="Thành viên">
-          {charter.memberRoles.map((m) => (
+          {memberRoles.map((m, idx) => (
             <li
-              key={m.studentId}
+              key={m.studentId ?? `${m.name}-${idx}`}
               className={cn(
                 "flex items-center gap-2 rounded-full px-3 py-1 text-xs",
                 m.isCurrentUser ? "bg-coral text-coral-foreground" : "bg-slate-ink",
@@ -77,20 +89,23 @@ export function CharterStep({
       <div className="grid gap-5 md:grid-cols-[1fr_20rem]">
         <SectionCard title="Vai trò & trách nhiệm" subtitle="Roles & responsibilities">
           <ul className="grid gap-3 sm:grid-cols-2">
-            {charter.responsibilities.map((r) => {
-              const isYou = charter.memberRoles.find((m) => m.studentId === r.studentId)?.isCurrentUser
+            {responsibilities.map((r, idx) => {
+              const isYou = memberRoles.find((m) => m.studentId === r.studentId)?.isCurrentUser
+              const roleLabel =
+                (ROLE_LABELS as Record<string, { vi?: string } | undefined>)[r.role]?.vi ?? String(r.role ?? "")
+              const tasks = Array.isArray(r.tasks) ? r.tasks : []
               return (
-                <li key={r.studentId} className="flex flex-col gap-2 rounded-xl border p-3">
+                <li key={r.studentId ?? `${r.name}-${idx}`} className="flex flex-col gap-2 rounded-xl border p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-sm font-semibold">
                       {isYou ? `Bạn - ${r.name}` : r.name}
                     </span>
                     <RoleBadge role={r.role} />
                   </div>
-                  <span className="text-[11px] text-muted-foreground">{ROLE_LABELS[r.role].vi}</span>
+                  {roleLabel && <span className="text-[11px] text-muted-foreground">{roleLabel}</span>}
                   <ul className="flex flex-col gap-1">
-                    {r.tasks.map((t) => (
-                      <li key={t} className="flex gap-2 text-xs leading-relaxed text-slate-ink">
+                    {tasks.map((t, tIdx) => (
+                      <li key={`${t}-${tIdx}`} className="flex gap-2 text-xs leading-relaxed text-slate-ink">
                         <span className="mt-1.5 size-1 shrink-0 rounded-full bg-coral" aria-hidden="true" />
                         {t}
                       </li>
@@ -110,7 +125,7 @@ export function CharterStep({
                   <CalendarClock className="size-5" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold">{DAY_LABELS[meeting.day]}</span>
+                  <span className="text-sm font-semibold">{meetingDayLabel}</span>
                   <span className="font-mono text-base font-semibold">
                     {meeting.start} – {meeting.end}
                   </span>
@@ -143,11 +158,12 @@ export function CharterStep({
               />
             </div>
             <ul className="flex flex-col gap-1">
-              {charter.first48HoursChecklist.map((item) => {
-                const id = `check-${item.id}`
-                const isDone = !!checked[item.id]
+              {checklist.map((item, idx) => {
+                const itemKey = item.id ?? `item-${idx}`
+                const id = `check-${itemKey}`
+                const isDone = Boolean(checked[itemKey])
                 return (
-                  <li key={item.id}>
+                  <li key={id}>
                     <label
                       htmlFor={id}
                       className="flex cursor-pointer items-start gap-2.5 rounded-lg p-2 transition-colors hover:bg-muted"
@@ -155,7 +171,7 @@ export function CharterStep({
                       <Checkbox
                         id={id}
                         checked={isDone}
-                        onCheckedChange={() => onToggleCheck(item.id)}
+                        onCheckedChange={() => onToggleCheck(itemKey)}
                         className="mt-0.5 data-checked:border-coral data-checked:bg-coral"
                       />
                       <span className="flex flex-col">
@@ -176,8 +192,8 @@ export function CharterStep({
       <div className="grid gap-5 md:grid-cols-2">
         <SectionCard title="Rủi ro" subtitle="Risks">
           <ul className="flex flex-col gap-2">
-            {charter.risks.map((r) => (
-              <li key={r} className="flex gap-2 text-sm leading-relaxed">
+            {risks.map((r, idx) => (
+              <li key={`${r}-${idx}`} className="flex gap-2 text-sm leading-relaxed">
                 <CircleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                 {r}
               </li>
@@ -186,8 +202,8 @@ export function CharterStep({
         </SectionCard>
         <SectionCard title="Khuyến nghị" subtitle="Recommendations">
           <ul className="flex flex-col gap-2">
-            {charter.recommendations.map((r) => (
-              <li key={r} className="flex gap-2 text-sm leading-relaxed">
+            {recommendations.map((r, idx) => (
+              <li key={`${r}-${idx}`} className="flex gap-2 text-sm leading-relaxed">
                 <Lightbulb className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden="true" />
                 {r}
               </li>
