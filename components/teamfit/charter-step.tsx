@@ -157,34 +157,40 @@ export function CharterStep({
                 style={{ width: `${total ? (doneCount / total) * 100 : 0}%` }}
               />
             </div>
-            <ul className="flex flex-col gap-1">
-              {checklist.map((item, idx) => {
-                const itemKey = item.id ?? `item-${idx}`
-                const id = `check-${itemKey}`
-                const isDone = Boolean(checked[itemKey])
-                return (
-                  <li key={id}>
-                    <label
-                      htmlFor={id}
-                      className="flex cursor-pointer items-start gap-2.5 rounded-lg p-2 transition-colors hover:bg-muted"
-                    >
-                      <Checkbox
-                        id={id}
-                        checked={isDone}
-                        onCheckedChange={() => onToggleCheck(itemKey)}
-                        className="mt-0.5 data-checked:border-coral data-checked:bg-coral"
-                      />
-                      <span className="flex flex-col">
-                        <span className={cn("text-sm leading-snug", isDone && "text-muted-foreground line-through")}>
-                          {item.label}
+            {checklist.length === 0 ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                Không có nhiệm vụ checklist được tạo.
+              </p>
+            ) : (
+              <ul className="flex flex-col gap-1">
+                {checklist.map((item, idx) => {
+                  const itemKey = item.id ?? `item-${idx}`
+                  const id = `check-${itemKey}`
+                  const isDone = Boolean(checked[itemKey])
+                  return (
+                    <li key={id}>
+                      <label
+                        htmlFor={id}
+                        className="flex cursor-pointer items-start gap-2.5 rounded-lg p-2 transition-colors hover:bg-muted"
+                      >
+                        <Checkbox
+                          id={id}
+                          checked={isDone}
+                          onCheckedChange={() => onToggleCheck(itemKey)}
+                          className="mt-0.5 data-checked:border-coral data-checked:bg-coral"
+                        />
+                        <span className="flex flex-col">
+                          <span className={cn("text-sm leading-snug", isDone && "text-muted-foreground line-through")}>
+                            {item.label}
+                          </span>
+                          {item.owner && <span className="text-[11px] text-muted-foreground">{item.owner}</span>}
                         </span>
-                        {item.owner && <span className="text-[11px] text-muted-foreground">{item.owner}</span>}
-                      </span>
-                    </label>
-                  </li>
-                )
-              })}
-            </ul>
+                      </label>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </SectionCard>
         </div>
       </div>

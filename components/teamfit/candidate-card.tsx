@@ -1,12 +1,16 @@
 import { Check, CircleAlert, CircleCheck, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { COMMITMENT_LABELS, GOAL_LABELS } from "@/lib/teamfit/labels"
-import type { RecommendedStudent } from "@/lib/teamfit/types"
+import type { Commitment, Goal, RecommendedStudent } from "@/lib/teamfit/types"
 import { cn } from "@/lib/utils"
 import { RoleBadge } from "./role-badge"
 import { ScoreRing } from "./score-ring"
 
 type LabelEntry = { vi?: string; en?: string }
+type CandidateCardStudent = Omit<RecommendedStudent, "commitment" | "goal"> & {
+  commitment?: Commitment
+  goal?: Goal
+}
 
 function normalizeKey(value: unknown): string {
   return String(value ?? "")
@@ -15,7 +19,11 @@ function normalizeKey(value: unknown): string {
     .replace(/[\s-]+/g, "_")
 }
 
-function resolveLabel(map: Record<string, LabelEntry | undefined>, rawValue: unknown): string {
+function resolveLabel(map: Record<string, LabelEntry | undefined>, rawValue: unknown): string | undefined {
+  if (rawValue === undefined || rawValue === null || String(rawValue).trim() === "") {
+    return undefined
+  }
+
   const normalized = normalizeKey(rawValue)
   const direct = map[String(rawValue ?? "")]?.vi
   if (direct) return direct
@@ -23,7 +31,7 @@ function resolveLabel(map: Record<string, LabelEntry | undefined>, rawValue: unk
   const matchedEntry = Object.entries(map).find(([key]) => normalizeKey(key) === normalized)?.[1]
   if (matchedEntry?.vi) return matchedEntry.vi
 
-  return String(rawValue ?? "không rõ")
+  return undefined
 }
 
 export function CandidateCard({
@@ -31,7 +39,7 @@ export function CandidateCard({
   selected,
   onToggle,
 }: {
-  candidate: RecommendedStudent
+  candidate: CandidateCardStudent
   selected: boolean
   onToggle: () => void
 }) {
@@ -41,6 +49,10 @@ export function CandidateCard({
     candidate.commitment,
   )
   const goalLabel = resolveLabel(GOAL_LABELS as Record<string, LabelEntry | undefined>, candidate.goal)
+  const profileLabels = [
+    commitmentLabel ? `Cam kết ${commitmentLabel.toLowerCase()}` : null,
+    goalLabel,
+  ].filter((label): label is string => Boolean(label))
 
   return (
     <article
@@ -58,9 +70,9 @@ export function CandidateCard({
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
             <RoleBadge role={candidate.role} />
-            <span className="text-[11px] text-muted-foreground">
-              Cam kết {commitmentLabel.toLowerCase()} · {goalLabel}
-            </span>
+            {profileLabels.length > 0 && (
+              <span className="text-[11px] text-muted-foreground">{profileLabels.join(" · ")}</span>
+            )}
           </div>
         </div>
       </header>

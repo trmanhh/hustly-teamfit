@@ -1,4 +1,4 @@
-import type { CharterRequest, CharterResponse, MatchRequest, MatchResponse } from "./types"
+import type { ApiCharterResponse, CharterRequest, MatchRequest, MatchResponse } from "./types"
 
 type BackendErrorPayload =
   | string
@@ -72,4 +72,4 @@ export const postMatch = (body: MatchRequest, simulateError: boolean, signal?: A
   post<MatchRequest, MatchResponse>("/api/match", body, simulateError, signal)
 
 export const postCharter = (body: CharterRequest, simulateError: boolean, signal?: AbortSignal) =>
-  post<CharterRequest, CharterResponse>("/api/charter", body, simulateError, signal)
+  post<CharterRequest, ApiCharterResponse>("/api/charter", body, simulateError, signal)

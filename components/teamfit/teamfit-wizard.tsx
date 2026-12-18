@@ -106,8 +106,45 @@ export function TeamFitWizard() {
         controller.signal,
       )
 
-      setCharter(result)
+      const studentNames = new Map(
+        [
+          [profile.id, profile.name],
+          ...(match?.recommendedStudents ?? []).map((student) => [student.id, student.name] as const),
+        ],
+      )
+      const memberRoles = result.memberRoles.map((member) => ({
+        studentId: member.studentId,
+        name: studentNames.get(member.studentId) ?? member.studentId,
+        role: member.role,
+        isCurrentUser: member.studentId === profile.id,
+      }))
+      const responsibilities = result.responsibilities.map((responsibility) => {
+        const member = memberRoles.find((item) => item.studentId === responsibility.studentId)
+        if (!member) {
+          throw new Error("Charter response membership is incomplete.")
+        }
+        return {
+          studentId: responsibility.studentId,
+          name: member.name,
+          role: member.role,
+          tasks: responsibility.tasks,
+        }
+      })
+
       setChecked({})
+      setCharter({
+        competitionId: result.competitionId,
+        teamObjective: result.teamObjective,
+        memberRoles,
+        responsibilities,
+        suggestedMeeting: result.suggestedMeetingTime,
+        first48HoursChecklist: result.first48HourChecklist.map((label, index) => ({
+          id: `ai-task-${index}`,
+          label,
+        })),
+        risks: result.risks,
+        recommendations: result.recommendations,
+      })
       setStep(3)
     } catch (e) {
       if (controller.signal.aborted) return

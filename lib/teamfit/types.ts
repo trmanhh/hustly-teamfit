@@ -56,7 +56,7 @@ export interface MatchResponse {
 /* POST /api/charter */
 export interface CharterRequest {
   competitionId: string
-  student: StudentProfile
+  currentStudentProfile: StudentProfile
   selectedStudentIds: string[]
 }
 
@@ -94,6 +94,27 @@ export interface CharterResponse {
   responsibilities: Responsibility[]
   suggestedMeeting: SuggestedMeeting | null
   first48HoursChecklist: ChecklistItem[]
+  risks: string[]
+  recommendations: string[]
+}
+
+export interface ApiMemberRole {
+  studentId: string
+  role: Role
+}
+
+export interface ApiResponsibility {
+  studentId: string
+  tasks: string[]
+}
+
+export interface ApiCharterResponse {
+  competitionId: string
+  teamObjective: string
+  memberRoles: ApiMemberRole[]
+  responsibilities: ApiResponsibility[]
+  suggestedMeetingTime: SuggestedMeeting | null
+  first48HourChecklist: string[]
   risks: string[]
   recommendations: string[]
 }
