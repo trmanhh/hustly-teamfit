@@ -15,27 +15,10 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Hustly TeamFit AI — HACK@HUSTLY 2026',
+  title: 'Hustly TeamFit AI — HACK HUSTLY 2026',
   description:
     'Tìm đồng đội phù hợp bằng AI cho HACK@HUSTLY 2026: hồ sơ, gợi ý đồng đội và Team Charter 48 giờ đầu.',
   generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
 }
 
 export const viewport: Viewport = {
