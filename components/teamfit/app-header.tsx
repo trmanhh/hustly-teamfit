@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react"
+import Image from "next/image"
 import { Switch } from "@/components/ui/switch"
 import { COMPETITION } from "@/lib/teamfit/labels"
 
@@ -13,8 +13,15 @@ export function AppHeader({
     <header className="bg-navy text-primary-foreground">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-coral text-coral-foreground">
-            <Sparkles className="size-5" aria-hidden="true" />
+          <div className="relative size-9 overflow-hidden rounded-lg">
+            <Image
+              src="/icon.jpg"
+              alt=""
+              fill
+              sizes="36px"
+              className="object-cover"
+              aria-hidden="true"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-semibold leading-tight">
