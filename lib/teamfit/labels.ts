@@ -2,7 +2,7 @@ import type { Commitment, Day, Goal, Role } from "./types"
 
 export const COMPETITION = {
   id: "hackathon-2026",
-  name: "HACK@HUSTLY 2026",
+  name: "HACK HUSTLY 2026",
 } as const
 
 export const DEFAULT_USER = {
